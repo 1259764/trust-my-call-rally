@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>听我报路 · 山地拉力赛 1.0.3</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>听我报路 · 山地拉力赛 1.0.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#152523;color:#fff4dc;font:16px "Microsoft YaHei",sans-serif;overflow:hidden}canvas,main{position:absolute;inset:0;width:100%;height:100%}main{background:linear-gradient(90deg,#081817ed,#101b1c99 41%,transparent 80%);padding:12vh 7vw}b,small{font:bold 14px monospace;letter-spacing:3px;color:#ff943e}h1{font-size:min(7vw,12vh);letter-spacing:-.04em;margin:2vh 0 0;font-style:italic}h2{margin:0 0 5vh;font:italic 900 2.1vw Arial;letter-spacing:.12em}p{line-height:2;font-size:clamp(13px,1.2vw,21px)}button{cursor:pointer;border:1px solid #ffffff70;background:#112220bb;color:inherit;padding:15px 24px;font:bold 16px sans-serif;margin:2vh 12px 1vh 0;transform:skew(-7deg)}#go,button:hover{background:#ff7124;color:#171b18;border-color:transparent}aside{position:absolute;top:5%;width:100%;text-align:center;font:bold 15px monospace;text-shadow:1px 2px 4px #000}
 
@@ -222,12 +222,12 @@ main.race.inRoom{background:linear-gradient(90deg,#00151afc,#03141ddb 40%,transp
 </style>
 <div id="bootStatus" style="position:fixed;inset:0;background:#091c20;color:#fff;padding:22vh 9vw;z-index:12;font:bold 18px/2 sans-serif"><strong style="font:italic 900 5vw sans-serif">听我报路 <i style="color:#ff7907">//</i></strong><p id="bootLabel">正在加载赛车与车库…</p><button onclick="location.reload()">重新加载</button></div>
 <canvas id=world></canvas><canvas id=hud></canvas><aside id=msg></aside>
-<main id=menu><b>///　山地拉力赛　 /　 1.0.3</b><h1 id=head>听我报路</h1><h2>TRUST MY CALL</h2><p id=info></p>
+<main id=menu><b>///　山地拉力赛　 /　 1.0.4</b><h1 id=head>听我报路</h1><h2>TRUST MY CALL</h2><p id=info></p>
 <section id="modeHome">
 <div class="identity"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#162329" stroke="#fff" stroke-width="2"/><rect x="10" y="8" width="44" height="49" rx="21" fill="#00a59e"/><path d="M8 28Q7 6 32 6T56 28Q32 20 8 28" fill="ivory"/><path d="M33 6L27 23" stroke="teal" stroke-width="7"/><g fill="white"><circle cx="22" cy="35" r="9"/><circle cx="42" cy="35" r="9"/></g><circle cx="19" cy="35" r="3"/><circle cx="39" cy="35" r="3"/><path stroke="black" stroke-width="3" d="M24 49h10M55 30v15l-14 4"/></svg><div><strong id="profileName">车手 01</strong><div id="profileState"></div></div></div>
 <nav><button id="soloChoice" class="pitLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M2 10Q12 7 22 10M10 13L3 12M14 13L21 12M12 14V22"/></svg><span>单人模式</span><i>»</i></button><button id="onlineChoice" class="pitLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1 21v-2a8 7 0 0 1 16 0v2ZM16 5a4 4 0 0 1 0 7M19 14q4 1 4 7h-3"/></svg><span>好友联机</span><i>»</i></button><button id="optionsChoice" class="pitLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l1 3 2 1 3-1 2 4-2 2v2l2 2-2 4-3-1-2 1-1 3h-4l-1-3-2-1-3 1-2-4 2-2v-2L2 9l2-4 3 1 2-1Z"/><circle cx="12" cy="12" r="3.5"/></svg><span>游戏设置</span><i>»</i></button><button id="exitChoice" class="pitLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H4v16h10M10 12h12m-5-5 5 5-5 5"/></svg><span>退出游戏</span><i>»</i></button></nav>
 <div id="stageStamp"><svg viewBox="0 0 24 24"><path fill="#ff781b" d="M12 23S3 14 3 10a9 9 0 1 1 18 0q0 5-9 13"/><circle cx="12" cy="10" r="3" fill="#221e1c"/></svg><span id="stageLabel"></span><svg viewBox="0 0 150 48"><polyline id="stageLine" stroke="white" stroke-width="3" stroke-linejoin="round" fill="none"/></svg></div>
-<footer><kbd>↑</kbd> <kbd>↓</kbd>　选择　　 <kbd>ENTER</kbd>　确认 <strong>V1.0.3</strong></footer>
+<footer><kbd>↑</kbd> <kbd>↓</kbd>　选择　　 <kbd>ENTER</kbd>　确认 <strong>V1.0.4</strong></footer>
 </section>
 <section id="settings" hidden><div id="qualitySlot"></div><button id="soundBtn"></button><button id="shakeBtn"></button><button id="motionBtn"></button><button id="screenBtn">切换全屏　 /　 F11</button></section>
 <section id="farewell" hidden><p id="exitPrompt"></p><button id="quitNow" class="selected">确认退出</button></section>
@@ -2096,7 +2096,8 @@ function carContacts(){
  for(let j=0;j<i;j++)if(abs(rivals[j].s-b.s)<5)pairContact(rivals[j],b)
  }}
 let s,x,yaw,v,steer,slip,time,run=false,done=false,keys={},mate,mc,audio,osc,gain,mute=false,penalty=0
-function reset(){resetKit();navSolo=false;routePick=0;pickAt=-1;navUntil=0;contactCount=collisionUntil=0;field=false;lights=0;for(let r of rivals)r.car.visible=false;hitAt=-999;practice=false;settle();lastSun=-999;s=0;x=X(0);yaw=atan(slope(0));v=steer=slip=time=penalty=0;done=false}
+const look=[0,0],aim=[0,0],turnRate=[0,0]
+function reset(){resetLook();resetKit();navSolo=false;routePick=0;pickAt=-1;navUntil=0;contactCount=collisionUntil=0;field=false;lights=0;for(let r of rivals)r.car.visible=false;hitAt=-999;practice=false;settle();lastSun=-999;s=0;x=X(0);yaw=atan(slope(0));v=steer=slip=time=penalty=0;done=false}
 function clock(t){const cs=Math.round(t*100);return Math.floor(cs/6000)+':'+(cs%6000/100).toFixed(2).padStart(5,'0')}
 function engine(){if(!audio){audio=new AudioContext;osc=audio.createOscillator();gain=audio.createGain();gain.gain.value=0;osc.type='triangle';osc.connect(gain).connect(audio.destination);osc.start()
 let buffer=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),wave=buffer.getChannelData(0)
@@ -2581,18 +2582,46 @@ function navigatorView(a,other){
  text('滚轮 ↑ 看路　↓ 放大路书　 C 回正',1566,886,21,mint,'right')
  a.restore()
 }
-let rear=new T.PerspectiveCamera(20,3.8,.16,900),mirror=document.createElement('canvas'),frame=0
+let rear=new T.PerspectiveCamera(20,3.8,.16,900),mirror=document.createElement('canvas'),mirrorAt=-Infinity
 mirror.width=380;mirror.height=100
-function rearview(){
-if(frame++%4===0){
+function rearview(now){
+ // Avoid GPU readback while the mirror is outside the driver's field of view.
+ if(look[0]<-.46||look[0]>1.33)return
+ if(now-mirrorAt>=1000/20){
+ mirrorAt=now
 rear.position.copy(cam.position);rear.rotation.set(-cam.rotation.x-.17,cam.rotation.y+PI,-cam.rotation.z,'YXZ')
 let w=min(world.width,380),h=min(world.height,100)
 ren.setScissorTest(true);ren.setScissor(0,0,w,h);ren.setViewport(0,0,w,h);ren.render(scene,rear)
 mirror.getContext('2d').drawImage(world,0,world.height-h,w,h,0,0,380,100);ren.setScissorTest(false);ren.setViewport(0,0,world.width,world.height)}
 }
 const cabin=new T.Scene(),eyesCam=new T.PerspectiveCamera(64,1,.022,8)
-const look=[0,0],aim=[0,0],crew=[],seats=[-.48,.48]
-let autoGlance=0
+const crew=[],seats=[-.48,.48]
+function resetLook(){
+ look.fill(0);aim.fill(0);turnRate.fill(0)
+}
+function cursorYaw(x,width){
+ const f=clamp(x*2/Math.max(width,1)-1,-1,1)
+ // Continuous response through the centre, with a soft shoulder near each edge.
+ return 1.56*f*(.61+abs(f)*(1.17-.78*abs(f)))
+}
+function updateLook(i,dt){
+ // Exact critically damped response per substep. Limit the target lead for large flicks.
+ let left=min(.04,max(0,dt))
+ while(left>1e-8){
+  const h=min(left,1/240),w=38,d=clamp(aim[i]-look[i],-.35,.35)
+  const e=Math.exp(-w*h),b=turnRate[i]-w*d
+  const step=d*(1-e)+b*h*e
+  turnRate[i]=(turnRate[i]-w*b*h)*e
+  if(step*d>=d*d){
+   look[i]=aim[i];turnRate[i]=0;break
+  }
+  look[i]=clamp(look[i]+step,-1.56,1.56)
+  left-=h
+ }
+ if(abs(look[i]-aim[i])<.00001&&abs(turnRate[i])<.001){
+  look[i]=aim[i];turnRate[i]=0
+ }
+}
 function bindLook(win,i){
  win.onwheel=e=>{
  if(!i&&(!navSolo&&!guest||!run))return
@@ -2600,16 +2629,15 @@ function bindLook(win,i){
  viewMode=clamp(viewMode+Math.sign(e.deltaY),-1,1);aim[1]=0;win.lastNavMove=performance.now()}
  }
  win.onmousemove=e=>{
- if(!run&&i==0)return
- let f=e.clientX/win.innerWidth*2-1
+ if((!run&&!i)||holdMenu||!Number.isFinite(e.clientX))return
  if((i||guest)&&aiming){az=clamp((e.clientX-win.aimX)/win.innerWidth*7,-PI,PI);el=clamp((win.aimY-e.clientY)/win.innerHeight*1.36,-.52,.6);return}
- aim[i||guest||navSolo?1:0]=Math.sign(f)*smooth(abs(f),.16,.92)*1.56
+ aim[i||guest||navSolo?1:0]=cursorYaw(e.clientX,win.innerWidth)
  }
- win.ondblclick=()=>{aim[i||guest||navSolo?1:0]=0;if(i||navSolo)viewMode=0}
+ win.ondblclick=()=>{aim[i||guest||navSolo?1:0]=0;if(i||guest||navSolo)viewMode=0}
  win.onkeydown=i?e=>{if(!e.repeat)navControl(e,true)}:win.onkeydown
 }
 bindLook(window,0)
-addEventListener('keydown',e=>{if(e.code=='KeyC')aim[0]=0})
+addEventListener('keydown',e=>{if(e.code=='KeyC'&&run&&!holdMenu)aim[guest||navSolo?1:0]=0})
 cabin.add(new T.HemisphereLight(0xfff7ea,0xb6b0d0,1.65))
 let lamp=new T.DirectionalLight(0xffe1af,2.4);lamp.position.set(-.5,1,-1);cabin.add(lamp)
 const ball=new T.SphereGeometry(1,32,22),cube=new T.BoxGeometry(1,1,1),paints=new Map()
@@ -2632,7 +2660,7 @@ for(let i of [-1,1]){
  bx(cabin,coal,x,.07,.44,.13,.72,.24)
  rod(cabin,trim,.038,[x*.94,-.74,.37],[x*.94,.35,.37])
  rod(cabin,trim,.038,[x*.94,.35,.37],[x*.94,.35,-.98])
- rod(cabin,trim,.043,[x*.94,-.63,-1.25],[x*.94,.35,-.86])
+ rod(cabin,trim,.043,[x*.94,-.63,-.52],[x*.94,.35,-.40])
  rod(cabin,trim,.034,[x,-.48,-.54],[x,-.75,.35])
  rod(cabin,trim,.038,[x,-.75,.59],[-x,.37,.59])
 }
@@ -2820,7 +2848,7 @@ function pose(dt,now){
  else if(!guest&&!connected()&&(!mate||mate.closed))aim[1]=look[0]>1.02?-1.23:tumble.stuck?-.95:0
  for(let i=0;i<2;i++){
  let ch=crew[i],sign=i?1:-1
- look[i]+=(aim[i]-look[i])*(1-Math.exp(-dt*10))
+ updateLook(i,dt)
  let turn=look[i],q=riders[i],hang=tumble.active?(1-cos(tumble.a))*.5:0
  let surprise=max(q.wow,hang*.53)
  ch.mouth.visible=surprise<.36;ch.gasp.visible=!ch.mouth.visible
@@ -2845,7 +2873,7 @@ function pose(dt,now){
  ch.pupils.forEach((o,j)=>{o.rotation.y=surprise*.17*sin(23*time+3*j+i)-turn*.14+slip*.21+.045*(j?1:-1);o.rotation.x=airborne?.24:i&&abs(turn)<.4?-.3:0})
  }}
 function seatView(i){
- let turn=look[i],blend=smooth(abs(turn),.03,.6)
+ let turn=look[i]
  let old=cam.quaternion.clone(),pos=cam.position.clone()
  let q=riders[i]
  cam.translateX((tumble.active?seats[i]:seats[i]-seats[0])*.92+q.l*.38*shake)
@@ -2854,7 +2882,6 @@ function seatView(i){
  cam.rotateY(-turn);if(i)cam.rotateX(-.12*focus)
  ren.render(scene,cam)
  cam.quaternion.copy(old);cam.position.copy(pos)
- if(!blend&&!i)return
  eyesCam.aspect=cam.aspect;eyesCam.updateProjectionMatrix()
  eyesCam.position.set(seats[i],.037,i?.21:.015)
  eyesCam.rotation.set(-.143-(i?.12*focus:0),-turn+(i?.13:0),0,'YXZ')
@@ -3001,6 +3028,7 @@ function raceReceive([n,m]){
  }
  lastPacket=performance.now()
  if(match?.serial!==m.serial||entry!==n||match?.phase!==m.phase){
+  resetLook()
   holdMenu=false;keys={};aiming=false;pendingReset=false;queuedPress=0;seqFire=fire
   myPacket=null;signature=''
  }
@@ -4403,7 +4431,7 @@ if(tumble.active){
  cam.position.z-=.59*sin(a)*sin(yaw)
 }
 sky.position.copy(cam.position);ridges.position.copy(cam.position)
-drawKit();pose(dt,now);if(!navSolo&&!guest)rearview()
+drawKit();pose(dt,now);if(!navSolo&&!guest)rearview(now)
 if(guest||navSolo||(mc&&mate&&!mate.closed)){
  if(aiming&&run&&!navSolo)aimView();else seatView(1)
  let a=guest||navSolo?c:mc,other=a===mc

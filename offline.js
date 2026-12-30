@@ -1,4 +1,4 @@
-const name='tmc-103-'+self.registration.scope
+const name='tmc-104-'+self.registration.scope
 const root=self.registration.scope
 const page=new URL('index.html',root).href
 const image=new URL('stages-103.png',root).href
