@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>听我报路 · 山地拉力赛 1.0.5</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>听我报路 · 山地拉力赛 1.0.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#152523;color:#fff4dc;font:16px "Microsoft YaHei",sans-serif;overflow:hidden}canvas,main{position:absolute;inset:0;width:100%;height:100%}main{background:linear-gradient(90deg,#081817ed,#101b1c99 41%,transparent 80%);padding:12vh 7vw}b,small{font:bold 14px monospace;letter-spacing:3px;color:#ff943e}h1{font-size:min(7vw,12vh);letter-spacing:-.04em;margin:2vh 0 0;font-style:italic}h2{margin:0 0 5vh;font:italic 900 2.1vw Arial;letter-spacing:.12em}p{line-height:2;font-size:clamp(13px,1.2vw,21px)}button{cursor:pointer;border:1px solid #ffffff70;background:#112220bb;color:inherit;padding:15px 24px;font:bold 16px sans-serif;margin:2vh 12px 1vh 0;transform:skew(-7deg)}#go,button:hover{background:#ff7124;color:#171b18;border-color:transparent}aside{position:absolute;top:5%;width:100%;text-align:center;font:bold 15px monospace;text-shadow:1px 2px 4px #000}
 
@@ -222,12 +222,12 @@ main.race.inRoom{background:linear-gradient(90deg,#00151afc,#03141ddb 40%,transp
 </style>
 <div id="bootStatus" style="position:fixed;inset:0;background:#091c20;color:#fff;padding:22vh 9vw;z-index:12;font:bold 18px/2 sans-serif"><strong style="font:italic 900 5vw sans-serif">听我报路 <i style="color:#ff7907">//</i></strong><p id="bootLabel">正在加载赛车与车库…</p><button onclick="location.reload()">重新加载</button></div>
 <canvas id=world></canvas><canvas id=hud></canvas><aside id=msg></aside>
-<main id=menu><b>///　山地拉力赛　 /　 1.0.5</b><h1 id=head>听我报路</h1><h2>TRUST MY CALL</h2><p id=info></p>
+<main id=menu><b>///　山地拉力赛　 /　 1.0.6</b><h1 id=head>听我报路</h1><h2>TRUST MY CALL</h2><p id=info></p>
 <section id="modeHome">
 <div class="identity"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#162329" stroke="#fff" stroke-width="2"/><rect x="10" y="8" width="44" height="49" rx="21" fill="#00a59e"/><path d="M8 28Q7 6 32 6T56 28Q32 20 8 28" fill="ivory"/><path d="M33 6L27 23" stroke="teal" stroke-width="7"/><g fill="white"><circle cx="22" cy="35" r="9"/><circle cx="42" cy="35" r="9"/></g><circle cx="19" cy="35" r="3"/><circle cx="39" cy="35" r="3"/><path stroke="black" stroke-width="3" d="M24 49h10M55 30v15l-14 4"/></svg><div><strong id="profileName">车手 01</strong><div id="profileState"></div></div></div>
 <nav><button id="soloChoice" class="pitLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M2 10Q12 7 22 10M10 13L3 12M14 13L21 12M12 14V22"/></svg><span>单人模式</span><i>»</i></button><button id="onlineChoice" class="pitLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1 21v-2a8 7 0 0 1 16 0v2ZM16 5a4 4 0 0 1 0 7M19 14q4 1 4 7h-3"/></svg><span>好友联机</span><i>»</i></button><button id="optionsChoice" class="pitLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l1 3 2 1 3-1 2 4-2 2v2l2 2-2 4-3-1-2 1-1 3h-4l-1-3-2-1-3 1-2-4 2-2v-2L2 9l2-4 3 1 2-1Z"/><circle cx="12" cy="12" r="3.5"/></svg><span>游戏设置</span><i>»</i></button><button id="exitChoice" class="pitLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H4v16h10M10 12h12m-5-5 5 5-5 5"/></svg><span>退出游戏</span><i>»</i></button></nav>
 <div id="stageStamp"><svg viewBox="0 0 24 24"><path fill="#ff781b" d="M12 23S3 14 3 10a9 9 0 1 1 18 0q0 5-9 13"/><circle cx="12" cy="10" r="3" fill="#221e1c"/></svg><span id="stageLabel"></span><svg viewBox="0 0 150 48"><polyline id="stageLine" stroke="white" stroke-width="3" stroke-linejoin="round" fill="none"/></svg></div>
-<footer><kbd>↑</kbd> <kbd>↓</kbd>　选择　　 <kbd>ENTER</kbd>　确认 <strong>V1.0.5</strong></footer>
+<footer><kbd>↑</kbd> <kbd>↓</kbd>　选择　　 <kbd>ENTER</kbd>　确认 <strong>V1.0.6</strong></footer>
 </section>
 <section id="settings" hidden><div id="qualitySlot"></div><button id="soundBtn"></button><button id="shakeBtn"></button><button id="motionBtn"></button><button id="screenBtn">切换全屏　 /　 F11</button></section>
 <section id="farewell" hidden><p id="exitPrompt"></p><button id="quitNow" class="selected">确认退出</button></section>
@@ -318,6 +318,23 @@ function swingBot(k,r,dt){
 
 const {sin,cos,atan,tan,abs,min,max,PI}=Math,clamp=(a,b,d)=>max(b,min(a,d))
 function smooth(s,a,b){let t=clamp((s-a)/(b-a),0,1);return t*t*(3-2*t)}
+const levels=['入门','进阶','专家','综合']
+let turns,heading,offsetX,offsetS,bendRate
+function frameAt(arr,m){
+ let j=clamp(Math.floor(m),0,L)
+ return arr[j]+(arr[j+1]-arr[j])*clamp(m-j,0,1)
+}
+function bearing(m){return frameAt(heading,m)}
+function worldPoint(x,m){
+ let a=bearing(m)
+ return [frameAt(offsetX,m)+x*cos(a),m+frameAt(offsetS,m)-x*sin(a)]
+}
+function progressScale(x,m){return 1/clamp(1-x*(bendRate[Math.floor(m)]||0),.48,1.55)}
+function turnSpeed(m,terrain=zone){
+ let speed=60
+ for(let t of turns)if(m>=t.start-75&&m<=t.end)speed=min(speed,Math.sqrt(t.radius*(terrain(t.start)===4?6:8.7)+max(0,t.start-m)*10))
+ return speed
+}
 const tours=['黑松山脊','赤岩回旋','霜湖林线','山脊耐力赛']
 const drops=[]
 let stageIndex=-1,L=10000,X,Y,width,slope,bump,zone,rough,names,hazards,splits,fork,bends,cliffs,crests,cliff,books,roadHeight,track,heights
@@ -370,6 +387,36 @@ for(let {type,m,sign} of hazards){
  let dx=tight?-.54*q+.29*hinge(q,34)+1.04*hinge(q-40,22):air?1.22*hinge(q-27,24)-.92*hinge(q-61,28):.19*hinge(q+20,24)-.48*hinge(q-6,30)
  let desired=center+sign*dx
  track[m+q]+=(desired-track[m+q])*weight}}
+// Road coordinates retain the same metre and lateral keys on both peers.
+turns=[]
+heading=new Float64Array(L+2);offsetX=new Float64Array(L+2);offsetS=new Float64Array(L+2);bendRate=new Float64Array(L+2)
+for(let base=0;base<L;base+=10000){
+ const level=stageIndex===3?base/10000%3:stageIndex
+ const shift=stageIndex===1?112:stageIndex===2?-94:base?Math.round(105*sin(base/1673)):0
+ function pair(mid,len,gap,degrees,side,title){
+  if(base>=30000){side=-side;gap+=10;len+=4}
+  const center=base+mid+shift,start=center-len-gap/2,end=center+len+gap/2
+  const angle=degrees*PI/180
+  for(let j=start-159;j<=end+159&&j<track.length;j++){
+   track[j]*=1-smooth(j,start-159,start-78)*(1-smooth(j,end+78,end+159))
+  }
+  for(let n=0;n<2;n++){
+   const a=start+n*(len+gap),sign=n?-side:side
+   turns.push({start:a,end:a+len,sign,radius:len/angle,degrees,title,n})
+   for(let j=a;j<a+len;j++)bendRate[j]=sign*angle/len
+  }
+ }
+ if(level>0)pair(1850,level===2?72:90,48,180,-1,'连续发卡')
+ pair(3530,128,46,level===0?106:134,1,'绕山长弯')
+ if(level===2)pair(4370,68,36,180,1,'冰雪发卡')
+ pair(9640,[112,86,70][level],54,180,level===1?1:-1,'U型回头')
+}
+for(let j=0;j<=L;j++){
+ let a=heading[j]+bendRate[j]*.5
+ heading[j+1]=heading[j]+bendRate[j]
+ offsetX[j+1]=offsetX[j]+sin(a)
+ offsetS[j+1]=offsetS[j]+cos(a)-1
+}
 function X(m){if(m<0||m>L+110)return rawX(m);let j=Math.floor(m);return track[j]+(track[j+1]-track[j])*(m-j)}
 function fork(s){for(let {m,sign} of splits)if(s>m&&s<m+246)return sign*30*smooth(s,m,m+78)*(1-smooth(s,m+151,m+246));return 0}
 function slope(s,b=0){return (X(s+1)-X(s-1)+b*(fork(s+1)-fork(s-1)))/2}
@@ -422,8 +469,22 @@ for(let {type,m,sign} of hazards){
  if(type=='split'&&q<=0)cliffs[sign>0?1:0][j]=6*smooth(q,-46,-24)*(1-smooth(q,-10,0))
  if(type=='tight')cliffs[sign>0?1:0][j]=7*smooth(q,-15,12)*(1-smooth(q,45,68))
  }}
+for(let i=0;i<turns.length;i+=2){
+ const t=turns[i],rise=t.title==='绕山长弯'?.067:.043
+ const a=t.start,end=turns[i+1].end
+ const h=heights[a],grade=clamp((heights[end]-h)/(end-a),-.07,.07)
+ for(let j=a-85;j<=end+85&&j<heights.length;j++){
+  const w=smooth(j,a-85,a)*(1-smooth(j,end,end+85))
+  heights[j]+=(h+(j-a)*grade+rise*(end-a)/PI*sin(PI*(j-a)/(end-a))-heights[j])*w
+ }
+}
 function makeBook(b){
 let list=[]
+for(let t of turns){
+ let side=t.sign>0?'右':'左'
+ let speed=5*Math.floor(turnSpeed(t.start,zone)*3.6/5)
+ list.push({j:t.start,code:side+(t.degrees===180?'U型':'长弯'),tag:t.title+' '+speed+' km/h',kind:'hairpin'})
+}
 for(let t of bends[b]){
 if(hazards.some(h=>t.j>h.m-20&&t.j<h.m+(h.type=='split'?45:74)))continue
 let {j,code,u}=t,blind=cliff(j,Math.sign(u))>2
@@ -442,11 +503,13 @@ for(let h of hazards){
 for(let [j,code] of [[5860,'上木桥'],[L,'终点']])list.push({j,code,tag:'',kind:'gate'})
 for(let j=50;j<L;j+=50)if(zone(j)===4&&zone(j-50)!==4)list.push({j,code:'冰雪路',tag:'低抓地',kind:'gate'})
 for(let j=2000;j<L;j+=2000)list.push({j,code:'计时点',tag:'CP '+j/2000,kind:'gate'})
-return list.sort((a,b)=>a.j-b.j)}
+return list.filter(q=>q.kind==="hairpin"||q.kind==="gate"||!turns.some(t=>q.j>=t.start-38&&q.j<t.end+12)).sort((a,b)=>a.j-b.j)}
 const books=[makeBook(0),makeBook(1)]
 return {X,Y,width,slope,bump,zone,rough,names,hazards,splits,fork,bends,cliffs,crests,cliff,books,roadHeight,track,heights}
 }
 selectCourse(0)
+
+
 
 const chunks=new Map()
 function island(m){
@@ -560,7 +623,7 @@ quad(q(s,0),q(s,1),q(s+2,1),q(s+2,0),0x987531);grove(s)
 }
 for(let i of [-1,1]){
 let P=(m,u)=>[X(m)+edge(m,i)+u*i,hillside(m,i,u),-m],bands=[-.45,.6,2,4,8,14,23,36,58,94,160]
-if(bridge||Z==5&&i==1){
+if(bridge||Z==5&&i==1||bendRate[s]*i<0){
 let A=P(s,.32),B=P(s+2,.32);walls.push({s,a:A[0],b:B[0],height:1.1,kind:"护栏"})
 for(let h of [.42,.92])quad([A[0],y+h,z],[B[0],Y(s+2)+h,z-2],[B[0],Y(s+2)+h+.16,z-2],[A[0],y+h+.16,z],bridge?0x714729:0xbec6cb)
 if(s%4==0)box(A[0],y-.42,z,.24,1.66,.24,bridge?0x5d3722:0x4c4d4a)
@@ -783,7 +846,7 @@ function tumbleStep(dt,rival=null){
  rival.x=clamp(rival.x+(sin(a)*t.forward+cos(a)*t.slide)*dt,center-bound,center+bound)
  }else{
  let ds=(cos(yaw)*t.forward-sin(yaw)*t.slide)*dt
- x+=(sin(yaw)*t.forward+cos(yaw)*t.slide)*dt;s=clamp(s+ds,0,L-.01)
+ x+=(sin(yaw)*t.forward+cos(yaw)*t.slide)*dt;let from=s;s=clamp(s+ds*progressScale(x,s),0,L-.01);yaw-=bearing(s)-bearing(from)
  let b=+branch(),center=X(s)+b*fork(s),bound=width(s,b)+.26
  if(abs(x-center)>bound){x=center+Math.sign(x-center)*bound;t.slide=0;t.forward*=.86}
  }
@@ -815,7 +878,7 @@ function suspension(dt,accel){
  let height=h-Y(j)
  sum+=height;lr+=Math.sign(r)*height;fb+=Math.sign(f)*height
  mu+=m;diff+=Math.sign(r)*m}
- contactGrip=mu*.25
+ contactGrip=mu*.25*(stageIndex===0?1.06:stageIndex===2?(zone(s)===4?.88:.95):1)
  if(!airborne&&v>2)twist+=clamp(diff,-1,1)*(keys.KeyS||keys.ArrowDown?1.35:.28)*dt
  let target=airborne?0:clamp(sum*.25,-.21,.24)
  let force=clamp((target-heave)*202-17*spring,-48,48)
@@ -944,7 +1007,9 @@ sideSpeed*=Math.exp(-dt*(airborne?0:1.6+grip*2.8))
 twist*=Math.exp(-dt*(airborne?.1:3.9))
 let spinDelta=twist*dt
 yaw=clamp(yaw+spinDelta,-2.28,2.28);slip=clamp(yaw-travel,-1.22,1.22)
-x+=(sin(travel)*v+cos(travel)*sideSpeed)*dt;s=max(0,s+(cos(travel)*v-sin(travel)*sideSpeed)*dt)
+let oldStation=s,ds=(cos(travel)*v-sin(travel)*sideSpeed)*dt*progressScale(x,s)
+ x+=(sin(travel)*v+cos(travel)*sideSpeed)*dt;s=max(0,s+ds)
+ yaw-=bearing(s)-bearing(oldStation)
 if(!airborne&&v>10&&!off){
  for(let h of hazards)if(h.type=='air'&&previousS<h.m&&s>=h.m){
  launchAngle=atan(.148*cos(travel));vz=v*sin(launchAngle);alt=Y(h.m);flight=0;airborne=true;break}}
@@ -1022,7 +1087,7 @@ if(s>=L){s=L;stop(true)}
   if(spray.length)spray=spray.filter(q=>q.age<.5)
   if(!shots.length)return
   shots=shots.filter(q=>{
-   q.age+=dt;q.x+=q.dx*dt;q.s+=q.ds*dt;q.y+=q.dy*dt;q.dy-=9.81*dt
+   q.age+=dt;q.x+=q.dx*dt;let from=q.s;q.s+=q.ds*dt*progressScale(q.x,q.s);let da=bearing(q.s)-bearing(from),vx=q.dx;q.dx=vx*cos(da)-q.ds*sin(da);q.ds=q.ds*cos(da)+vx*sin(da);q.y+=q.dy*dt;q.dy-=9.81*dt
    terrain(q.s)
    let target=cars.find(c=>c.id!==id&&!c.finished()&&strikes(q,c.body()))
    if(!target&&!blocked(q)&&q.age<5)return true
@@ -1353,6 +1418,23 @@ function resize(){let w=innerWidth,h=innerHeight;let scale=Math.min(1,(lite?1050
 onresize=resize;resize()
 const {sin,cos,atan,tan,abs,min,max,PI}=Math,clamp=(a,b,d)=>max(b,min(a,d))
 function smooth(s,a,b){let t=clamp((s-a)/(b-a),0,1);return t*t*(3-2*t)}
+const levels=['入门','进阶','专家','综合']
+let turns,heading,offsetX,offsetS,bendRate
+function frameAt(arr,m){
+ let j=clamp(Math.floor(m),0,L)
+ return arr[j]+(arr[j+1]-arr[j])*clamp(m-j,0,1)
+}
+function bearing(m){return frameAt(heading,m)}
+function worldPoint(x,m){
+ let a=bearing(m)
+ return [frameAt(offsetX,m)+x*cos(a),m+frameAt(offsetS,m)-x*sin(a)]
+}
+function progressScale(x,m){return 1/clamp(1-x*(bendRate[Math.floor(m)]||0),.48,1.55)}
+function turnSpeed(m,terrain=zone){
+ let speed=60
+ for(let t of turns)if(m>=t.start-75&&m<=t.end)speed=min(speed,Math.sqrt(t.radius*(terrain(t.start)===4?6:8.7)+max(0,t.start-m)*10))
+ return speed
+}
 const tours=['黑松山脊','赤岩回旋','霜湖林线','山脊耐力赛']
 const drops=[]
 let stageIndex=-1,L=10000,X,Y,width,slope,bump,zone,rough,names,hazards,splits,fork,bends,cliffs,crests,cliff,books,roadHeight,track,heights
@@ -1405,6 +1487,36 @@ for(let {type,m,sign} of hazards){
  let dx=tight?-.54*q+.29*hinge(q,34)+1.04*hinge(q-40,22):air?1.22*hinge(q-27,24)-.92*hinge(q-61,28):.19*hinge(q+20,24)-.48*hinge(q-6,30)
  let desired=center+sign*dx
  track[m+q]+=(desired-track[m+q])*weight}}
+// Road coordinates retain the same metre and lateral keys on both peers.
+turns=[]
+heading=new Float64Array(L+2);offsetX=new Float64Array(L+2);offsetS=new Float64Array(L+2);bendRate=new Float64Array(L+2)
+for(let base=0;base<L;base+=10000){
+ const level=stageIndex===3?base/10000%3:stageIndex
+ const shift=stageIndex===1?112:stageIndex===2?-94:base?Math.round(105*sin(base/1673)):0
+ function pair(mid,len,gap,degrees,side,title){
+  if(base>=30000){side=-side;gap+=10;len+=4}
+  const center=base+mid+shift,start=center-len-gap/2,end=center+len+gap/2
+  const angle=degrees*PI/180
+  for(let j=start-159;j<=end+159&&j<track.length;j++){
+   track[j]*=1-smooth(j,start-159,start-78)*(1-smooth(j,end+78,end+159))
+  }
+  for(let n=0;n<2;n++){
+   const a=start+n*(len+gap),sign=n?-side:side
+   turns.push({start:a,end:a+len,sign,radius:len/angle,degrees,title,n})
+   for(let j=a;j<a+len;j++)bendRate[j]=sign*angle/len
+  }
+ }
+ if(level>0)pair(1850,level===2?72:90,48,180,-1,'连续发卡')
+ pair(3530,128,46,level===0?106:134,1,'绕山长弯')
+ if(level===2)pair(4370,68,36,180,1,'冰雪发卡')
+ pair(9640,[112,86,70][level],54,180,level===1?1:-1,'U型回头')
+}
+for(let j=0;j<=L;j++){
+ let a=heading[j]+bendRate[j]*.5
+ heading[j+1]=heading[j]+bendRate[j]
+ offsetX[j+1]=offsetX[j]+sin(a)
+ offsetS[j+1]=offsetS[j]+cos(a)-1
+}
 function X(m){if(m<0||m>L+110)return rawX(m);let j=Math.floor(m);return track[j]+(track[j+1]-track[j])*(m-j)}
 function fork(s){for(let {m,sign} of splits)if(s>m&&s<m+246)return sign*30*smooth(s,m,m+78)*(1-smooth(s,m+151,m+246));return 0}
 function slope(s,b=0){return (X(s+1)-X(s-1)+b*(fork(s+1)-fork(s-1)))/2}
@@ -1457,8 +1569,22 @@ for(let {type,m,sign} of hazards){
  if(type=='split'&&q<=0)cliffs[sign>0?1:0][j]=6*smooth(q,-46,-24)*(1-smooth(q,-10,0))
  if(type=='tight')cliffs[sign>0?1:0][j]=7*smooth(q,-15,12)*(1-smooth(q,45,68))
  }}
+for(let i=0;i<turns.length;i+=2){
+ const t=turns[i],rise=t.title==='绕山长弯'?.067:.043
+ const a=t.start,end=turns[i+1].end
+ const h=heights[a],grade=clamp((heights[end]-h)/(end-a),-.07,.07)
+ for(let j=a-85;j<=end+85&&j<heights.length;j++){
+  const w=smooth(j,a-85,a)*(1-smooth(j,end,end+85))
+  heights[j]+=(h+(j-a)*grade+rise*(end-a)/PI*sin(PI*(j-a)/(end-a))-heights[j])*w
+ }
+}
 function makeBook(b){
 let list=[]
+for(let t of turns){
+ let side=t.sign>0?'右':'左'
+ let speed=5*Math.floor(turnSpeed(t.start,zone)*3.6/5)
+ list.push({j:t.start,code:side+(t.degrees===180?'U型':'长弯'),tag:t.title+' '+speed+' km/h',kind:'hairpin'})
+}
 for(let t of bends[b]){
 if(hazards.some(h=>t.j>h.m-20&&t.j<h.m+(h.type=='split'?45:74)))continue
 let {j,code,u}=t,blind=cliff(j,Math.sign(u))>2
@@ -1477,11 +1603,13 @@ for(let h of hazards){
 for(let [j,code] of [[5860,'上木桥'],[L,'终点']])list.push({j,code,tag:'',kind:'gate'})
 for(let j=50;j<L;j+=50)if(zone(j)===4&&zone(j-50)!==4)list.push({j,code:'冰雪路',tag:'低抓地',kind:'gate'})
 for(let j=2000;j<L;j+=2000)list.push({j,code:'计时点',tag:'CP '+j/2000,kind:'gate'})
-return list.sort((a,b)=>a.j-b.j)}
+return list.filter(q=>q.kind==="hairpin"||q.kind==="gate"||!turns.some(t=>q.j>=t.start-38&&q.j<t.end+12)).sort((a,b)=>a.j-b.j)}
 const books=[makeBook(0),makeBook(1)]
 return {X,Y,width,slope,bump,zone,rough,names,hazards,splits,fork,bends,cliffs,crests,cliff,books,roadHeight,track,heights}
 }
 selectCourse(0)
+
+
 
 ren.shadowMap.enabled=true;ren.shadowMap.autoUpdate=false;ren.shadowMap.type=T.PCFShadowMap;sun.castShadow=true
 Object.assign(sun.shadow.camera,{left:-61,right:61,top:61,bottom:-61,near:1,far:260});sun.shadow.camera.updateProjectionMatrix()
@@ -1633,7 +1761,13 @@ if(s>46&&!bridge&&!cliff(s,i)&&!(Z==5&&i==1)&&s%18===0){
  }
  if(id!=='Marker')for(let off of [-.94,0,.94])trunks.push({x:px,s:s+off,r:id==='Timber'?.51:.81,kind:id==='Timber'?'原木':'岩石',base:py-y-.39,top:py-y+.8})
 }
-if(bridge||Z==5&&i==1){
+if(!bridge&&bendRate[s]*i<0&&s%12===0){
+ const px=P(s,.68)[0],board=(w,h,d=0)=>[px+w,y+1.68+h,z+i*w*.68+d]
+ box(px,y,z,.08,1.7,.08,0x393736)
+ quad(board(-.61,-.47),board(.61,-.47),board(.61,.47),board(-.61,.47),0xffb112)
+ for(let k of [-1,1])quad(board(i*.34,k*.4,.025),board(0,k*.4,.025),board(-i*.4,0,.025),board(-i*.06,0,.025),0x181c20)
+}
+if(bridge||Z==5&&i==1||bendRate[s]*i<0){
 let A=P(s,.32),B=P(s+2,.32);walls.push({s,a:A[0],b:B[0],height:1.1,kind:"护栏"})
 for(let h of [.42,.92])quad([A[0],y+h,z],[B[0],Y(s+2)+h,z-2],[B[0],Y(s+2)+h+.16,z-2],[A[0],y+h+.16,z],bridge?0x714729:0xbec6cb)
 if(s%4==0)box(A[0],y-.42,z,.24,1.66,.24,bridge?0x5d3722:0x4c4d4a)
@@ -1684,6 +1818,24 @@ if(s>0&&s<L&&s%2000===0){let span=width(s,0)+1
  for(let i of [-1,1]){box(x+i*span,y-.6,z,.2,5,.22,0x242729);box(x+i*span,y+2,z,.38,2,.35,0x0ce4cf)}
  box(x,y+4.2,z,2*span+.4,.38,.34,0x0ce4cf)}
 if(s==L||s==22){for(let i of [-9,9])box(x+i,y-1,z,.3,8,.35,0x343737);box(x,y+5,z,18.4,2,.4,0xef590d);for(let j=0;j<36;j++)box(x-8.75+j*.5,y+5+j%2*.5,z+.23,.5,.5,.05,j%2?0xffffff:0x202020)}
+}
+// Transform static geometry once, retaining the local collision grid.
+const near=turns.filter(t=>t.start<k*100+510&&t.end>k*100-410)
+for(let j=0;j<v.length;j+=3){
+ const u=-v[j+2],idx=clamp(Math.floor(u),0,L),f=clamp(u-idx,0,1)
+ let d=v[j],a=heading[idx]+f*bendRate[idx]
+ if(near.length&&abs(d)>12){
+  let amount=0
+  for(let t of near)amount=max(amount,1-smooth(max(t.start-u,u-t.end),55,320))
+  let limit=14+abs(X(u))+abs(fork(u))
+  if(abs(d)>limit){
+   const cap=Y(u)+7+4*sin(u/24)+1.2*cos(u/7)
+   v[j+1]-=max(0,v[j+1]-cap)*amount*smooth(abs(d),limit,limit+24)
+  }
+  if(abs(d)>limit)d=Math.sign(d)*(abs(d)+(limit+4*Math.tanh((abs(d)-limit)/4)-abs(d))*amount)
+ }
+ v[j]=frameAt(offsetX,u)+cos(a)*d
+ v[j+2]=-u-frameAt(offsetS,u)+sin(a)*d
 }
 let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));g.computeVertexNormals();let mesh=new T.Mesh(g,mat);mesh.castShadow=mesh.receiveShadow=true;mesh.userData.trunks=trunks;mesh.userData.walls=walls;mesh.userData.faces=v.length/9;chunks.set(k,mesh);scene.add(mesh)
 }
@@ -1845,7 +1997,7 @@ function kitStep(dt){
  for(let f of spray)f.age+=dt
  spray=spray.filter(f=>f.age<.5)
  shots=shots.filter(q=>{
-  q.age+=dt;q.x+=q.dx*dt;q.s+=q.ds*dt;q.y+=q.dy*dt;q.dy-=9.81*dt
+  q.age+=dt;q.x+=q.dx*dt;let from=q.s;q.s+=q.ds*dt*progressScale(q.x,q.s);let da=bearing(q.s)-bearing(from),vx=q.dx;q.dx=vx*cos(da)-q.ds*sin(da);q.ds=q.ds*cos(da)+vx*sin(da);q.y+=q.dy*dt;q.dy-=9.81*dt
   let target=-2
   if(q.id!==-1&&strikes(q,me))target=-1
   else for(let i=0;i<cars.length;i++)if(i!==q.id&&strikes(q,cars[i])){target=i;break}
@@ -1869,6 +2021,11 @@ function crate(){
 }
 const dirtGeo=new T.IcosahedronGeometry(.17,1),dirtMat=new T.MeshLambertMaterial({color:0x743b1e})
 function glob(){return new T.Mesh(dirtGeo,dirtMat)}
+function projectObject(o,rotate=false){
+ const u=-o.position.z,[px,ps]=worldPoint(o.position.x,u)
+ o.position.x=px;o.position.z=-ps
+ if(rotate)o.rotation.y-=bearing(u)
+}
 function drawKit(){
  for(let list of [crates,pellets,flecks])for(let m of list)m.visible=false
  if(!items)return
@@ -1883,6 +2040,7 @@ function drawKit(){
   m.scale.setScalar(.8*(1-2*t))
   m.position.set(q.x+sin(i*4)*t*4,q.y+t*(2+i%5)-9*t*t,-q.s+cos(i*4)*t*4)
  }
+ for(let list of [crates,pellets,flecks])for(let m of list)if(m.visible)projectObject(m)
 }
 function glass(){
  if(!items||!mud)return
@@ -1938,7 +2096,7 @@ function arm(win){
 }
 function aimView(){
  const q=throwPoint(actor()),pos=cam.position.clone(),rot=cam.rotation.clone()
- cam.position.set(q.x,q.y,-q.s);cam.rotation.set(el,-yaw-az,0,'YXZ');ren.render(scene,cam)
+ cam.position.set(q.x,q.y,-q.s);cam.rotation.set(el,-yaw-az,0,'YXZ');projectObject(cam,true);ren.render(scene,cam)
  cam.position.copy(pos);cam.rotation.copy(rot)
 }
 
@@ -2026,6 +2184,7 @@ function driveGrid(dt){
  return}
  let u=r.s,angle=atan(slope(u)),curve=abs(atan(slope(u+35))-angle)
  let target=(items&&bots[i].dirty?.66:1)*(30-i*1.6)*(1-.22*clamp((roadHeight(u+22)-roadHeight(u))/4,0,1))/(1+curve*1.53)*(zone(u)==4?.8:1)
+ target=min(target,turnSpeed(u))
  let offset=clamp((X(u)+r.lane*2.8*Math.hypot(1,slope(u))-r.x)*cos(angle),-6,6)
  r.stun=max(0,r.stun-dt)
  if(!r.stun){
@@ -2038,7 +2197,7 @@ function driveGrid(dt){
  r.a+=(wish-r.a)*(1-Math.exp(-dt*7))
  }else if(!r.drill){r.dx*=Math.exp(-dt*1.12);r.ds*=Math.exp(-dt*1.12)}
  r.a+=r.omega*dt;r.omega*=Math.exp(-dt*3.7);r.lean*=Math.exp(-dt*6)
- r.x+=r.dx*dt;r.s=clamp(r.s+r.ds*dt,0,L+24)
+ r.x+=r.dx*dt;r.s=clamp(r.s+r.ds*dt*progressScale(r.x,r.s),0,L+24)
  let edge=width(r.s,0)-1.13,delta=r.x-X(r.s)
  if(abs(delta)>edge){
  let dir=Math.sign(delta),a=atan(slope(r.s)),out=dir*(r.dx*cos(a)-r.ds*sin(a))
@@ -2053,7 +2212,7 @@ function syncCars(){
  r.car.visible=r.s<L+22&&abs(r.s-s)<365
  let side=.79*sin(a),pitch=atan((Y(r.s+2)-Y(r.s-2))/4*cos(r.a))
  r.car.position.set(r.x+side*cos(r.a),Y(r.s)+.075+(r.demoY||0)+(t?t.y-.79*cos(a):0),-r.s+side*sin(r.a))
- r.car.rotation.set(pitch,-r.a,a,'YXZ')
+ r.car.rotation.set(pitch,-r.a,a,'YXZ');projectObject(r.car,true)
  }}
 function actor(r){
  let t=r?r.rollover:tumble.active?tumble:null,a=r?r.a:yaw,u=r?r.s:s
@@ -2147,6 +2306,9 @@ onkeydown=e=>{if(homeKey(e)||stageKey(e))return;if(e.code==='Escape'&&!match&&!r
  reset();keys={};practice=true;s=26;x=X(s);v=22;play();tip([28,-20,13][drill++%3]);return}
 if(e.code=='KeyU'){windowTrial();return}
 if(e.code=='KeyG'){startGrid();return}
+if(e.code==='Digit7'&&run&&!navSolo&&!field){
+ const t=turns.find(t=>!t.n&&t.degrees===180&&t.start>s+83)||turns.find(t=>t.degrees===180)
+ reset();keys={};practice=true;s=t.start-80;x=X(s);yaw=atan(slope(s));v=12;play();return}
 if(/^Digit[1-6]$/.test(e.code)){reset();keys={};practice=true;s=[430,2100,3880,5836,7520,9110][+e.code.slice(-1)-1];x=X(s);yaw=atan(slope(s));play();return}
 if(['KeyT','KeyF','KeyY'].includes(e.code)){
  let type={KeyT:'tight',KeyF:'air',KeyY:'split'}[e.code],h=hazards.find(h=>h.type==type)
@@ -2236,7 +2398,7 @@ function tumbleStep(dt,rival=null){
  rival.x=clamp(rival.x+(sin(a)*t.forward+cos(a)*t.slide)*dt,center-bound,center+bound)
  }else{
  let ds=(cos(yaw)*t.forward-sin(yaw)*t.slide)*dt
- x+=(sin(yaw)*t.forward+cos(yaw)*t.slide)*dt;s=clamp(s+ds,0,L-.01)
+ x+=(sin(yaw)*t.forward+cos(yaw)*t.slide)*dt;let from=s;s=clamp(s+ds*progressScale(x,s),0,L-.01);yaw-=bearing(s)-bearing(from)
  let b=+branch(),center=X(s)+b*fork(s),bound=width(s,b)+.26
  if(abs(x-center)>bound){x=center+Math.sign(x-center)*bound;t.slide=0;t.forward*=.86}
  }
@@ -2268,7 +2430,7 @@ function suspension(dt,accel){
  let height=h-Y(j)
  sum+=height;lr+=Math.sign(r)*height;fb+=Math.sign(f)*height
  mu+=m;diff+=Math.sign(r)*m}
- contactGrip=mu*.25
+ contactGrip=mu*.25*(stageIndex===0?1.06:stageIndex===2?(zone(s)===4?.88:.95):1)
  if(!airborne&&v>2)twist+=clamp(diff,-1,1)*(keys.KeyS||keys.ArrowDown?1.35:.28)*dt
  let target=airborne?0:clamp(sum*.25,-.21,.24)
  let force=clamp((target-heave)*202-17*spring,-48,48)
@@ -2408,7 +2570,9 @@ sideSpeed*=Math.exp(-dt*(airborne?0:1.6+grip*2.8))
 twist*=Math.exp(-dt*(airborne?.1:3.9))
 let spinDelta=twist*dt
 yaw=clamp(yaw+spinDelta,-2.28,2.28);slip=clamp(yaw-travel,-1.22,1.22)
-x+=(sin(travel)*v+cos(travel)*sideSpeed)*dt;s=max(0,s+(cos(travel)*v-sin(travel)*sideSpeed)*dt)
+let oldStation=s,ds=(cos(travel)*v-sin(travel)*sideSpeed)*dt*progressScale(x,s)
+ x+=(sin(travel)*v+cos(travel)*sideSpeed)*dt;s=max(0,s+ds)
+ yaw-=bearing(s)-bearing(oldStation)
 if(!airborne&&v>10&&!off){
  for(let h of hazards)if(h.type=='air'&&previousS<h.m&&s>=h.m){
  launchAngle=atan(.148*cos(travel));vz=v*sin(launchAngle);alt=Y(h.m);flight=0;airborne=true;break}}
@@ -2499,11 +2663,13 @@ function pilotLine(j){return X(j)+pilotRoute(j)*fork(j)}
 function pilotStep(dt){
  time+=dt;belts(dt)
  let b=pilotRoute(s),a=atan(slope(s,b)),ahead=atan(slope(s+17,pilotRoute(s+17)))
+ ahead+=bearing(s+17)-bearing(s)
  let corner=abs(a-ahead),target=[15,23,31][paceIndex]/(1+corner*1.26)
+ target=min(target,turnSpeed(s))
  v+=clamp(target-v,-8*dt,5*dt)
  s=min(L,s+v*cos(a)*dt);x=pilotLine(s)
  let dir=atan((pilotLine(s+3)-pilotLine(s-2))/5)
- spin=clamp((dir-yaw)/dt,-2,2);yaw=dir;steer=clamp((ahead-dir)*1.7,-1,1)
+ spin=clamp((dir-yaw)/max(.0001,dt)+v*(bendRate[Math.floor(s)]||0),-2,2);yaw=dir;steer=clamp((ahead-dir)*1.7,-1,1)
  suspension(dt,(target-v)*.65)
  if(s>=L)stop(true)
 }
@@ -2516,7 +2682,7 @@ function navControl(e,aux=false){
  if(key==='KeyC'){aim[1]=0;viewMode=0;return true}
  if(!navSolo||!run)return false
  if(key==='KeyE'){
- let h=hazards.find(t=>t.m>s+128)
+ let h=hazards.concat(turns.map(t=>({m:t.start}))).sort((a,b)=>a.m-b.m).find(t=>t.m>s+128)
  reset();navSolo=practice=true;keys={};s=(h?.m??hazards[0].m)-120;x=X(s);yaw=atan(slope(s));v=15;aim[1]=0;play();return true}
  if(key==='KeyZ'){paceIndex=(paceIndex+1)%3;navMessage(['慢速','标准','快速'][paceIndex]+' · 电脑驾驶');return true}
  if(key==='KeyA'||key==='KeyD'||key==='ArrowLeft'||key==='ArrowRight'){
@@ -2572,21 +2738,30 @@ function navigatorView(a,other){
  box(-499,-207,956,55,'#1b3030',9)
  text('SS0'+(stageIndex+1)+'   /   '+names[zone(s)],-473,-170,24,white)
  text(Math.round(abs(v)*3.6)+' km/h',-25,-170,24,mint)
- text((s/1000).toFixed(2)+' / 10 km',430,-170,24,white,'right')
+ text((s/1000).toFixed(2)+' / '+L/1000+' km',430,-170,24,white,'right')
  box(-499,-156,956,4,'#3c4c4c');box(-499,-156,956*s/L,4,ember)
  a.save();a.beginPath();a.rect(-490,-143,300,295);a.clip()
  for(let k=0;k<7;k++){box(-490,-144+k*49,300,1,'#223133');box(-490+k*50,-143,1,300,'#223133')}
- let scaleX=1.03,origin=X(s)+b*fork(s)
- for(let j=0;j<268;j+=4)for(let lane of [0,1])scaleX=min(scaleX,125/(abs(X(s+j)+lane*fork(s+j)-origin)+.01))
+ const [ox,os]=worldPoint(X(s)+b*fork(s),s),az=bearing(s)
+ function localMap(j,lane){
+  let [u,v]=worldPoint(X(s+j)+lane*fork(s+j),s+j)
+  return [(u-ox)*cos(az)-(v-os)*sin(az),(u-ox)*sin(az)+(v-os)*cos(az)]
+ }
+ let scaleX=1.03,lo=0,hi=0
+ for(let j=0;j<=270&&s+j<=L;j+=4)for(let lane of [0,1]){
+  let [u,v]=localMap(j,lane);scaleX=min(scaleX,131/(abs(u)+.01));lo=min(lo,v);hi=max(hi,v)
+ }
+ scaleX=min(scaleX,251/(hi-lo+.01))
+ const baseY=118+lo*scaleX
  function ribbon(lane,col,w,alt){
  a.beginPath();let begun=false
  for(let j=0;j<=270&&s+j<=L;j+=2){
  if(alt&&!fork(s+j)){begun=false;continue}
- let xx=-342+(X(s+j)+lane*fork(s+j)-origin)*scaleX,yy=118-j*.95
+ let [dx,dz]=localMap(j,lane),xx=-342+dx*scaleX,yy=baseY-dz*scaleX
  if(!begun)a.moveTo(xx,yy);else a.lineTo(xx,yy);begun=true}
  a.lineWidth=w;a.lineJoin='round';a.strokeStyle=col;a.stroke()}
  ribbon(1-b,ember,5,true);ribbon(b,mint,9,false)
- path(ember,-342,94,-359,134,-342,128,-325,134)
+ path(ember,-342,baseY-24,-359,baseY+16,-342,baseY+10,-325,baseY+16)
  a.restore()
  let first=next[0]||{j:L,code:'终点',tag:''}
  let grade=Number(first.code.slice(-1)),tint=grade>=5?mint:grade>=3?'#ffbf54':'#ff7853'
@@ -2901,7 +3076,7 @@ function seatView(i){
  ren.render(scene,cam)
  cam.quaternion.copy(old);cam.position.copy(pos)
  eyesCam.aspect=cam.aspect;eyesCam.updateProjectionMatrix()
- eyesCam.position.set(seats[i],.037,i?.21:.015)
+ eyesCam.position.set(seats[i],.037,.015)
  eyesCam.rotation.set(-.143-(i?.12*focus:0),-turn+(i?.13:0),0,'YXZ')
  const show=insideRig.rig.visible;if(i)insideRig.rig.visible=false
  crew[i].base.visible=false
@@ -3252,7 +3427,7 @@ function drawDesk(m){
   }
   const card=add(ui,'div','','roomStage')
   const track=btn(card,'',()=>openDesk('courses'),!owner)
-  track.innerHTML='<div class="terrain t'+stageIndex+'"></div><strong>'+tours[stageIndex]+(owner?'　✎':'')+'</strong><em>'+L/1000+' KM</em>'+traceRoad()
+  track.innerHTML='<div class="terrain t'+stageIndex+'"></div><strong>'+tours[stageIndex]+(owner?'　✎':'')+'</strong><em>'+levels[stageIndex]+' · '+L/1000+' KM</em>'+traceRoad()
   const rules=add(card,'div','','rules')
   for(let [op,title,on] of [['collision','碰撞',m.collision],['items','泥巴',m.items]])btn(rules,title+'　'+(on?'开':'关'),()=>sendRace({op}),!owner,on?'on':'')
   const foot=add(ui,'div','','roomFoot')
@@ -3838,20 +4013,15 @@ function sendFrame(c,n,data,force){
 }
 
 let soloTab=0,soloPaused=false,failedAt=-1e5,joinedAt=-1e5,deskTab=''
-const routes=['碎石　 /　 林间岔路','红岩　 /　 峡谷急弯','冰雪　 /　 湖岸林线','混合路面　 /　 连续长赛段']
+const routes=['入门 · 林道宽弯','进阶 · 峡谷发卡','专家 · 冰雪回头弯','综合 · 盘山耐力']
 const ux=id=>document.getElementById(id)
-const tile=i=>'<div class="terrain t'+i+'"></div><b>'+tours[i]+'</b><em>'+(i===3?60:10)+' KM</em>'
+const tile=i=>'<div class="terrain t'+i+'"></div><b>'+tours[i]+'</b><em>'+levels[i]+' · '+(i===3?60:10)+' KM</em>'
 function traceRoad(){
- const pts=Array.from({length:21},(_,i)=>{
-  let v=0
-  for(let j=0;j<7;j++)v+=X(Math.min(L,(i+j/7)*L/20))
-  return [8+i*14,clamp(58-v*.092-i*1.03,18,79)]
- })
- const path=pts.map(([x,y],i)=>{
-  const p=pts[i-1]
-  return i?'C'+(x-7)+' '+p[1]+' '+(x-7)+' '+y+' '+x+' '+y:'M'+x+' '+y
- }).join(' ')
- return '<svg class="trace" viewBox="0 0 310 90" aria-hidden="true"><path d="'+path+'"/><path class="sweep" pathLength="1" d="'+path+'"/>'+pts.map(([x,y],i)=>i%4?'':'<circle cx="'+x+'" cy="'+y+'" r="4"/>').join('')+'<text x="282" y="'+(pts[20][1]-6)+'" fill="white" font-size="23">⚑</text></svg>'
+ const step=L/500,raw=Array.from({length:501},(_,i)=>worldPoint(X(i*step),i*step))
+ const ys=raw.map(p=>p[0]),lo=Math.min(...ys),hi=Math.max(...ys)
+ const pts=raw.map(([x,z])=>[+(8+z*280/raw.at(-1)[1]).toFixed(2),+(78-(x-lo)*63/(hi-lo||1)).toFixed(2)])
+ const path='M'+pts.join(' L')
+ return '<svg class="trace" viewBox="0 0 310 90" aria-hidden="true"><path d="'+path+'"/><path class="sweep" pathLength="1" d="'+path+'"/>'+pts.map(([x,y],i)=>i%100?'':'<circle cx="'+x+'" cy="'+y+'" r="4"/>').join('')+'<text x="282" y="'+(pts[500][1]-6)+'" fill="white" font-size="23">⚑</text></svg>'
 }
 function paintStage(){
  const i=stageIndex
@@ -4436,7 +4606,7 @@ if(racing)raceFrame(now,dt);else linkFrame(now,dt);if(guest||racing){}else if(ru
 let k=Math.floor(s/100)
 for(let [j,m] of chunks)if(j<k-2||j>k+4){scene.remove(m);m.geometry.dispose();chunks.delete(j)}
 for(let j=k-2;j<=k+4;j++)if(!chunks.has(j))build(j)
-if(abs(lastSun-s)>18){lastSun=s;sun.target.position.set(X(s+25),Y(s+25),-s-25);sun.position.copy(sun.target.position).add(new T.Vector3(-79,83,-46));ren.shadowMap.needsUpdate=true}
+if(abs(lastSun-s)>18){lastSun=s;sun.target.position.set(X(s+25),Y(s+25),-s-25);projectObject(sun.target);sun.position.copy(sun.target.position).add(new T.Vector3(-79,83,-46));ren.shadowMap.needsUpdate=true}
 let side=Math.sign(x-X(s)),out=max(0,side*(x-X(s))-max(width(s,0),side*fork(s)+width(s,1))-1),hill=sin(s/398+.87)*side
 let incline=zone(s)==1?.78+.23*sin(s/28):zone(s)==2?.04+.06*sin(s/52):.12+max(0,-hill)*1.22-max(0,hill)*1.37+.14*sin(s/32)+.1*sin(s/7+out)
 cam.position.set(x,(airborne?alt:Y(s)+out*incline)+1.46+heave*shake,-s)
@@ -4448,7 +4618,7 @@ if(tumble.active){
  cam.position.x-=.59*sin(a)*cos(yaw)
  cam.position.z-=.59*sin(a)*sin(yaw)
 }
-sky.position.copy(cam.position);ridges.position.copy(cam.position)
+projectObject(cam,true);sky.position.copy(cam.position);ridges.position.copy(cam.position)
 drawKit();pose(dt,now);if(!navSolo&&!guest)rearview(now)
 if(guest||navSolo||(mc&&mate&&!mate.closed)){
  if(aiming&&run&&!navSolo)aimView();else seatView(1)
@@ -4488,3 +4658,4 @@ if(location.protocol==='https:'&&!window.chrome?.webview&&typeof navigator!=='un
  navigator.serviceWorker.register('./offline.js').catch(()=>{})
 window.chrome?.webview?.postMessage('frame')
 </script>
+
